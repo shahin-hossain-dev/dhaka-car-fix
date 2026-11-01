@@ -1,0 +1,362 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* ============================================================
+    Dhaka Car Fix — Design tokens
+   Extracted from the reference design. Sharp, editorial,
+   automotive-magazine-meets-Swiss-grid. No numeric brand scales.
+   ============================================================ */
+
+:root {
+  --ink: #0a2e3a;
+  --ink-deep: #061d26;
+  --paper: #ffffff;
+  --bone: #eef5f5;
+  --primary: #00c2a0;
+  --primary-hover: #00a88a;
+  --secondary: #0a2e3a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+
+  /* New roles introduced by the 2026 re-skin — no equivalent in the old palette. */
+  --line-soft: #eef2f6;
+  --line-faint: #f1f5f9;
+  --tint: #e0f8f3;
+  --tint-border: #a6ecdf;
+  --tint-text: #00705c;
+  --accent-light: #4fe0c4;
+  --warn: #f5a524;
+  --body: #475569;
+  --muted-light: #94a3b8;
+  --label: #334155;
+}
+
+@theme {
+  /* Brand colors — exposed as bg-ink, text-primary, border-line, etc. */
+  --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
+  --color-paper: var(--paper);
+  --color-bone: var(--bone);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+
+  --color-line-soft: var(--line-soft);
+  --color-line-faint: var(--line-faint);
+  --color-tint: var(--tint);
+  --color-tint-border: var(--tint-border);
+  --color-tint-text: var(--tint-text);
+  --color-accent-light: var(--accent-light);
+  --color-warn: var(--warn);
+  --color-body: var(--body);
+  --color-muted-light: var(--muted-light);
+  --color-label: var(--label);
+
+  /* Fonts — the landing redesign is Poppins-only; both tokens point at the
+     same face so every existing `font-display` call site keeps compiling. */
+  --font-display: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  --font-sans: var(--font-poppins), "Poppins", system-ui, sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Visible focus rings — always primary (green). `--secondary` now aliases
+     `--ink`, so an `.on-dark` override would render an invisible dark-on-dark
+     ring; the single green ring reads correctly on both light and dark. */
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================
+   Keyframes (ported from the reference design)
+   ============================================================ */
+@keyframes pulseDot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.6;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Nav dropdown entrance: fade + small drop. */
+@keyframes dropdownIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@utility animate-dropdown-in {
+  animation: dropdownIn 180ms ease-out both;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/* Reusable animation utilities (Tailwind v4 @utility) */
+@utility animate-pulse-ring {
+  animation: pulseRing 1.8s ease-out infinite;
+}
+
+@utility animate-pulse-dot {
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+@utility animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Second line of a two-row marquee — same track, opposite direction. */
+@utility animate-marquee-reverse {
+  animation: marquee 34s linear infinite reverse;
+}
+
+/* Teal gradient accent word — the recurring "highlighted word" motif
+   inside section headlines, site-wide. */
+@utility text-gradient-brand {
+  background-image: linear-gradient(
+    90deg,
+    #00806a 0%,
+    #00a386 50%,
+    #00705c 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Same gradient, as a solid fill — for buttons/badges that want the brand
+   gradient as a background rather than a text clip. */
+@utility bg-gradient-brand {
+  background-image: linear-gradient(
+    90deg,
+    var(--primary) 0%,
+    #3ddcbf 50%,
+    #00a88a 100%
+  );
+}
+
+/* Faint diamond lattice for dark sections (landing redesign). */
+@utility bg-lattice {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 0l32 32-32 32L0 32z' fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* Same lattice, drawn dark — for the teal banner. */
+@utility bg-lattice-dark {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 0l32 32-32 32L0 32z' fill='none' stroke='%23061d26' stroke-opacity='.12' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+
+/* ---- Per-section background shapes ------------------------------------
+   Each landing section gets its own texture so neighbouring sections don't
+   repeat the same pattern. "-ink" variants are for light backgrounds. */
+
+/* Dot grid (dark sections). */
+@utility bg-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1.3px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+
+/* Dot grid (light sections). */
+@utility bg-dots-ink {
+  background-image: radial-gradient(rgba(6, 29, 38, 0.09) 1.3px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+
+/* Square blueprint grid (dark sections). */
+@utility bg-grid-lines {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Honeycomb (dark sections). */
+@utility bg-hex {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath fill='%23ffffff' fill-opacity='.04' d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/svg%3E");
+  background-size: 28px 49px;
+}
+
+/* Plus marks (dark sections). */
+@utility bg-plus {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 15v10M15 20h10' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 40px 40px;
+}
+
+/* Plus marks (light sections). */
+@utility bg-plus-ink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cpath d='M20 15v10M15 20h10' stroke='%23061d26' stroke-opacity='.08' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 40px 40px;
+}
+
+/* Flowing wave lines (dark sections). */
+@utility bg-waves {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'%3E%3Cpath d='M0 20c20-14 40-14 60 0s40 14 60 0' fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-size: 120px 40px;
+}
+
+/* Flowing wave lines (light sections). */
+@utility bg-waves-ink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'%3E%3Cpath d='M0 20c20-14 40-14 60 0s40 14 60 0' fill='none' stroke='%23061d26' stroke-opacity='.06' stroke-width='1.4'/%3E%3C/svg%3E");
+  background-size: 120px 40px;
+}
+
+/* Diagonal stripes, drawn dark — for the teal banner. */
+@utility bg-stripes-dark {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(6, 29, 38, 0.07) 0 2px,
+    transparent 2px 20px
+  );
+}
+
+@keyframes scrollDot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+@utility animate-scroll-dot {
+  animation: scrollDot 1.8s ease-in-out infinite;
+}
+
+@utility animate-floaty {
+  animation: floaty 3.5s ease-in-out infinite;
+}
+
+/* Thin scrollbar for dark dropdown/menu panels — Firefox via scrollbar-width,
+   Chromium/Safari via the ::-webkit-scrollbar pseudo-elements. */
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.25);
+    border-radius: 3px;
+  }
+  &::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Teal has poor contrast on light backgrounds, so brand-coloured text uses a
+   deeper teal there and the true brand teal on dark (`.on-dark`) sections. */
+@layer utilities {
+  .text-primary {
+    color: #00806a;
+  }
+  .on-dark .text-primary {
+    color: var(--primary);
+  }
+  .on-dark .text-gradient-brand {
+    background-image: linear-gradient(90deg, var(--primary) 0%, #3ddcbf 50%, #00a88a 100%);
+  }
+}
