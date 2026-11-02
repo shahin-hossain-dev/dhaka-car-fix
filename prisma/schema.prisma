@@ -1,0 +1,127 @@
+// Prisma schema —  Car Battery Fixing Dubai
+// Connection string is stubbed in .env.example; run `npm run db:push` once a
+// real PostgreSQL URL is set.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  password  String // bcrypt hash
+  image     String? // public URL (uploaded to Cloudinary)
+  role      Role     @default(STAFF)
+  createdAt DateTime @default(now()) @map("createdat")
+  updatedAt DateTime @updatedAt @map("updatedat")
+
+  @@map("user")
+}
+
+enum Role {
+  ADMIN
+  STAFF
+}
+
+model Service {
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  title        String
+  description  String
+  active       Boolean   @default(true)
+  heroTitle    String?   @map("herotitle")
+  heroSubtitle String?   @map("herosubtitle")
+  heroImage    String?   @map("heroimage")
+  metaKeywords String?   @map("metakeywords")
+  sections     Json?     // [{ id, title, subtitle, content, image, imagePosition }]
+  grids        Json?     // [{ id, title, subtitle, items: [{ id, icon, title, description }] }]
+  faqs         Json?     // [{ id, title, subtitle, items: [{ id, question, answer }] }]
+  bookings     Booking[]
+  createdAt    DateTime  @default(now()) @map("createdat")
+  updatedAt    DateTime  @updatedAt @map("updatedat")
+
+  @@map("service")
+}
+
+model BlogPost {
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  title        String
+  excerpt      String
+  content      String // HTML from the rich text editor
+  coverImage   String?   @map("coverimage")
+  category     String?
+  author       String?
+  published    Boolean   @default(true)
+  metaKeywords String?   @map("metakeywords")
+  publishedAt  DateTime? @map("publishedat")
+  createdAt    DateTime  @default(now()) @map("createdat")
+  updatedAt    DateTime  @updatedAt @map("updatedat")
+
+  @@map("blogpost")
+}
+
+model Booking {
+  id            String        @id @default(cuid())
+  name          String
+  phone         String
+  email         String
+  carMakeModel  String
+  serviceName   String
+  preferredDate String
+  message       String?
+  status        BookingStatus @default(PENDING)
+  service       Service?      @relation(fields: [serviceId], references: [id])
+  serviceId     String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String?
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model Media {
+  id        String   @id @default(cuid())
+  url       String
+  filename  String?
+  publicId  String?  @map("publicid") // Cloudinary public_id — needed to delete the asset later
+  createdAt DateTime @default(now()) @map("createdat")
+
+  @@map("media")
+}
+
+/** Singleton row (id always "main") — custom code injected into the public site. */
+model SiteSettings {
+  id         String   @id @default("main")
+  headCode   String?  @map("headcode") // injected at the end of <head>
+  bodyCode   String?  @map("bodycode") // injected at the start of <body>
+  footerCode String?  @map("footercode") // injected at the end of <body>
+  updatedAt  DateTime @updatedAt @map("updatedat")
+
+  @@map("sitesettings")
+}
