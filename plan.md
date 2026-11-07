@@ -12,19 +12,13 @@ Legend: `[ ]` todo · `[?]` needs a business decision before code changes
 
 ## 1. Needs client input (blocking)
 
-- [?] **Brand vs. offering mismatch.** The name/tagline says "Car Battery Repair Dubai —
-  Car Battery Service Experts" but `SITE.description` and ~20 services cover AC, engine,
+- [?] **Brand vs. offering mismatch.** The name/tagline says "Dhaka Car Fix —
+  Drive Better • Ride Safer" but `SITE.description` and ~20 services cover AC, engine,
   brakes, bodywork. Decide: general car repair brand, or battery-first homepage with
   other services on their own pages. Then update `SITE.tagline` / `SITE.description`
   (`src/lib/constants/site.ts`) and homepage H1 (`hero-section.tsx`).
-- [?] **Address is inconsistent (NAP).** Schema, map embed and `SITE.address` say
-  **Business Bay**; copy says **Al Quoz** in:
-  - `src/app/(public)/contact/page.tsx` (meta description)
-  - `src/components/public/sections/contact-page-hero.tsx`
-  - `src/components/public/sections/about-story.tsx`
-  - `src/components/public/sections/about-workshop.tsx` (text + image alt)
-  - `src/lib/constants/about.ts` (eyebrow, intro, milestones)
-  Must match the Google Business Profile exactly.
+- [x] **Address unified (NAP).** Schema, map embed, `SITE.address` and all copy now say
+  **Tejgaon Industrial Area, Dhaka 1208**. Must match the Google Business Profile exactly.
 - [?] **Opening hours conflict.** Schema says 24/7; `SITE.hours.standard` says
   "Sat–Thu · 7AM–11PM". Confirm real hours.
 - [?] **Review rating is hardcoded** (4.9 / 1,247 in `SITE.stats`, emitted as
@@ -53,8 +47,8 @@ Legend: `[ ]` todo · `[?]` needs a business decision before code changes
   title/description/canonical and inherit the homepage `og:url`. Add `openGraph`
   (title, description, url, image) per page — ideally via a small `buildMetadata()`
   helper in `src/lib/seo.ts`.
-- [ ] **Area landing pages.** Add `/areas/[slug]` (e.g. Dubai Marina, JLT, Jumeirah,
-  Business Bay) generated from `src/lib/constants/areas.ts`, each with unique copy,
+- [ ] **Area landing pages.** Add `/areas/[slug]` (e.g. Gulshan, Banani, Dhanmondi,
+  Uttara) generated from `src/lib/constants/areas.ts`, each with unique copy,
   `Service` + `areaServed` schema, breadcrumbs, and sitemap entries.
 - [ ] **Image performance.** `images.unoptimized: true` serves every image at full size
   (45 brand logos, hero, gallery). Re-enable optimization via the existing Cloudinary
@@ -66,7 +60,7 @@ Legend: `[ ]` todo · `[?]` needs a business decision before code changes
 
 ## 4. Low priority / cleanup
 
-- [ ] Remove leading double space in meta descriptions (`"  Car Battery Repair Dubai"`)
+- [ ] Remove leading double space in meta descriptions (`"  Dhaka Car Fix"`)
   in about, blog, brands, contact pages.
 - [ ] Add `icon.png`, `apple-icon.png` and `manifest.ts` in `src/app/`.
 - [ ] Service page desktop hero uses a CSS `background-image` — render a real `<img>`

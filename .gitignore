@@ -43,3 +43,7 @@ next-env.d.ts
 /task
 # local secrets
 /image-db
+
+# AI agent instructions
+CLAUDE.md
+AGENTS.md

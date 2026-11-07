@@ -1,6 +1,6 @@
-# Car Battery Fixing Dubai
+# Dhaka Car Fix
 
-Production-grade car-repair website for the Dubai market. Full-stack Next.js app:
+Production-grade car-repair website for the Dhaka market. Full-stack Next.js app:
 SEO-optimized server-rendered marketing pages, a client-side admin dashboard
 (stubbed for a follow-up turn), and the backend API — all in one project.
 
